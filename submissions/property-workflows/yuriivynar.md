@@ -6,7 +6,8 @@
 - Команда: property-workflows
 - GitHub-логін: yuriivynar
 - Ваше репо: https://github.com/yuriivynar/property-workflows
-- SHA: 3e7f0b1e7e495ab5cedd52b8255b5182314544ca
+- SHA: 4d13688a7338e6d0a24573460b9ed5ba0129a177
+- SHA на дедлайн: 3e7f0b1e7e495ab5cedd52b8255b5182314544ca (посилання нижче, закріплені на ньому, показують стан на дедлайн)
 - Репо вимог PM: https://github.com/solomchaak/property-workflows-spec
 - Прод-URL: https://property-workflows-eta.vercel.app
 
@@ -49,3 +50,14 @@
 UAT у CI (`workflow_dispatch`): PR https://github.com/yuriivynar/property-workflows/pull/48, зелений прогін на `main` — https://github.com/yuriivynar/property-workflows/actions/runs/41462285946 (`6 passed`, 0 пропущених, артефакт `e2e-41462285946`).
 
 Обрали простіший шлях із матеріалів (`e2e.yml`): одноразовий Supabase у раннері з нашими міграціями, `seed.sql` і користувачами з `supabase/demo-users.json` з випадковим паролем на кожен прогін, тож хмарних секретів немає зовсім, а прод не зачіпається. Довелося додати один крок — SQL-фікстур з версією 2 «Tenant move-in» для «Дано» AC-EDITOR-07: у `seed.sql` її класти не можна, бо його читають і тести бази PGlite, що чекають версію 1. Висновок: ті самі специфікації, що дають звіт UAT на проді, тепер запускаються й на кожному PR (тригер `pull_request` у `e2e.yml`) — зріз 3 (вендор, https://github.com/yuriivynar/property-workflows/pull/50) пройшов їх ще до злиття: https://github.com/yuriivynar/property-workflows/actions/runs/41468171310 (подія `pull_request`, гілка `task/vendor-assignees`).
+
+## Після рев'ю (27.11.2026)
+
+Поле SHA вище — поточний `main` із виправленнями за рев'ю; стан на дедлайн — «SHA на дедлайн».
+
+1. **Мутант E07 після зрізу 3** — мутує чинну політику з `vendor_role.sql` (https://github.com/yuriivynar/property-workflows/pull/77); запобіжник у `mutation-check.mjs` відхиляє мутант, чий `find` перекрито пізнішою міграцією (https://github.com/yuriivynar/property-workflows/pull/79). «Мутанти: SQL-правила» — обов'язкова перевірка `solo-main`.
+2. **Відео остаточного прогону UAT** — ще не додано: прогін `npm run uat` на проді з відео запустить автор, посилання додам сюди.
+3. **`e2e` — обов'язкова перевірка `solo-main`** — так, з https://github.com/yuriivynar/property-workflows/pull/77 (зараз обов'язкові: spec, app, conformance, db-check, fallow, покриття, e2e, мутанти).
+- Proof pack: E07 → `vendor_role.sql` (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/docs/qa/proof-pack-ws8.md; https://github.com/yuriivynar/property-workflows/pull/134).
+
+- Зелений CI на `main @ 4d13688`: https://github.com/yuriivynar/property-workflows/actions/runs/45981475618; smoke проду на тому самому коміті: https://github.com/yuriivynar/property-workflows/actions/runs/45981549148.
